@@ -1,8 +1,12 @@
 # BeamGate
 
-**WebSockets at Scale. Zero Cloud Bloat. Dumb Pipes, Smart Endpoints.**
+**WebSockets at Scale. Zero Cloud Bloat.**
 
-BeamGate is a lightweight, strictly UNIX-philosophy inspired WebSocket proxy written in Erlang. It terminates long-lived WebSocket connections at the edge on the robust Erlang VM and proxies events statelessly to HTTP endpoints (e.g. PHP, Python, Node).
+A minimalist approach to realtime infrastructure, built strictly on the principle of "Dumb Pipes, Smart Endpoints."
+
+This open-source project demonstrates that you don't need complex Kubernetes meshes, managed services like AWS API Gateway WebSockets, or expensive SaaS providers like Pusher to handle real-time traffic at enterprise scale. Capable of sustaining millions of concurrent connections on a single commodity server (e.g., Hetzner), this architecture splits responsibilities exactly where they belong.
+
+Built on the legendary Erlang/OTP VM, BeamGate acts as an impenetrable, stateful edge—handling connection lifecycle, protocol framing, OOM protection, and lightning-fast PubSub distribution. Meanwhile, your standard, stateless application (e.g. PHP, Python, Node) serves as the single source of truth, retaining full and native control over business logic, authentication, and state mutations. High performance, uncompromising security, and absolutely zero vendor lock-in.
 
 ## Features
 
