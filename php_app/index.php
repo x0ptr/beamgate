@@ -442,16 +442,16 @@ if ($uri !== '/') {
 <main class="layout">
     <section class="intro card">
         <p class="eyebrow">Architectural Showcase</p>
-        <h1>WebSockets at Scale. Zero Cloud Bloat.</h1>
+        <h1>The Stateful Edge & WebSocket Gateway. Zero Cloud Bloat.</h1>
         <div class="beamgate-logo" aria-label="BeamGate logo in erlang syntax">
             <span class="angle">&lt;&lt;</span><span class="quote">"</span><span class="word">beamgate</span><span class="quote">"</span><span class="angle">&gt;&gt;</span>
         </div>
-        <p class="lead">A minimalist approach to realtime infrastructure, built strictly on the principle of "Dumb Pipes, Smart Endpoints."</p>
+        <p class="lead">A minimalist approach to realtime infrastructure and API routing, built strictly on the principle of "Dumb Pipes, Smart Endpoints."</p>
         <p class="description">
-            This open-source project demonstrates that you don't need complex Kubernetes meshes, managed services like AWS API Gateway WebSockets, or expensive SaaS providers like Pusher to handle real-time traffic at enterprise scale. Capable of sustaining millions of concurrent connections on a single commodity server (e.g., Hetzner), this architecture splits responsibilities exactly where they belong.
+            This open-source project demonstrates that you don't need complex Kubernetes meshes, managed API Gateways, or expensive SaaS providers like Pusher to handle enterprise-scale traffic. Capable of sustaining millions of concurrent connections on a single commodity server (e.g., Hetzner), BeamGate is more than just a WebSocket server—it is a robust, highly extensible edge router. It splits responsibilities exactly where they belong.
         </p>
         <p class="description" style="margin-top: 1rem;">
-            Built on the legendary Erlang/OTP VM, BeamGate acts as an impenetrable, stateful edge—handling connection lifecycle, protocol framing, OOM protection, and lightning-fast PubSub distribution. Meanwhile, your standard, stateless PHP application serves as the single source of truth, retaining full and native control over business logic, authentication, and state mutations. High performance, uncompromising security, and absolutely zero vendor lock-in.
+            Built on the legendary Erlang/OTP VM, BeamGate acts as an impenetrable, stateful edge. It handles reverse proxying, HTTP routing, long-lived connection lifecycle, protocol framing, OOM protection, and lightning-fast PubSub distribution. Meanwhile, your standard, stateless application (e.g., PHP, Python, Go) serves as the single source of truth, retaining full native control over business logic, authentication, and state mutations. High performance, uncompromising security, and absolutely zero vendor lock-in. Use it as a drop-in alternative to expensive cloud infrastructure, or as a rock-solid foundation for your own custom edge logic.
         </p>
         <div class="stack">
             <span>Erlang/OTP Edge</span>
