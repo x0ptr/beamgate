@@ -227,3 +227,35 @@ server {
     }
 }
 ```
+
+### 6. Updating BeamGate (Zero-Downtime Hot Code Swapping)
+
+Because BeamGate is built on the Erlang/OTP VM, true experts do not restart the daemon and drop 1,000,000 active sockets when deploying a new version. Instead, Erlang supports "Hot Code Swapping"—replacing code in memory while processes continue to run.
+
+**Method 1: Manual Hot Code Reloading (For fast, small patches)**
+If you compiled directly on the server (Option A) and just need to patch a few modules (e.g., `beamgate_router.erl`):
+1. Navigate to the directory and pull changes: `cd /opt/beamgate && git pull`
+2. Recompile the updated code: `rebar3 compile`
+3. Connect into the running BeamGate node. If you used `rebar3 shell`, connect a remote shell (assumes you booted it with a name and cookie, e.g., `-name node@127.0.0.1 -setcookie mycookie`).
+4. Inside the Erlang shell, reload the specific module:
+   ```erlang
+   1> l(beamgate_router).
+   {module, beamgate_router}
+   ```
+The code is instantly updated. All active sockets remain connected and will immediately execute the new logic on their next message.
+
+**Method 2: True OTP Release Upgrades (Relups)**
+For fully automated, versioned, zero-downtime deployments without manual shell intervention (Option B):
+1. Define the upgrade instructions in an `.appup` file (telling OTP how to migrate internal state between your versions).
+2. Build a release upgrade (`relup`) tarball using absolute versioning on your build machine:
+   ```bash
+   rebar3 as prod release
+   rebar3 as prod relup -n beamgate -v "0.2.0" -upfrom "0.1.0"
+   rebar3 as prod tar
+   ```
+3. Copy the resulting `beamgate-0.2.0.tar.gz` to the target server into the `/opt/beamgate/releases/` directory.
+4. Tell the running system to unpack and upgrade to the new version gracefully:
+   ```bash
+   /opt/beamgate/bin/beamgate upgrade "0.2.0"
+   ```
+The Erlang release handler unpacks the new version, automatically suspends active processes for a fraction of a millisecond, hot-swaps the loaded `.beam` modules, runs your state transformations, and resumes execution. Your users—and those 1 Million sockets—will experience absolutely zero downtime.
